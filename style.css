@@ -499,3 +499,21 @@ img[src*="logo-youtube"] {
   height: auto !important;
   display: block;
 }
+
+/* stack platform buttons vertically on the Music page only */
+body:has(.ambient-bg) div:has(> a > img[src*="logo-spotify"]),
+body:has(.ambient-bg) section:has(> a > img[src*="logo-spotify"]),
+body:has(.ambient-bg) .platform-links-Medium,
+body:has(.ambient-bg) .platform-links-large {
+  flex-direction: column !important;
+  align-items: flex-start; /* change to 'center' if you want the vertical stack centered */
+  gap: 14px;
+}
+
+body:has(.ambient-bg) a:has(img[src*="logo-spotify"]),
+body:has(.ambient-bg) a:has(img[src*="logo-apple-music"]),
+body:has(.ambient-bg) a:has(img[src*="logo-youtube"]) {
+  flex: none;
+  width: 100%;
+  max-width: 240px;
+}
