@@ -453,4 +453,35 @@ footer{
 .disintegrate-canvas{ display:block; width:100%; height:auto; }
 .disintegrate-wrap{ width:100%; max-width:360px; justify-self:center; }
 
+/* compact platform buttons under "Available everywhere." */
+a:has(img[src*="logo-spotify"]),
+a:has(img[src*="logo-apple-music"]),
+a:has(img[src*="logo-youtube"]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 210px;
+  width: 100%;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  background: var(--charcoal);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
 
+a:has(img[src*="logo-spotify"]):hover,
+a:has(img[src*="logo-apple-music"]):hover,
+a:has(img[src*="logo-youtube"]):hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+img[src*="logo-spotify"],
+img[src*="logo-apple-music"],
+img[src*="logo-youtube"] {
+  width: auto !important;
+  max-width: 100%;
+  height: 24px !important;
+  object-fit: contain;
+  display: block;
+}
