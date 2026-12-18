@@ -453,15 +453,32 @@ footer{
 .disintegrate-canvas{ display:block; width:100%; height:auto; }
 .disintegrate-wrap{ width:100%; max-width:360px; justify-self:center; }
 
-/* compact platform buttons where the badge fills the box */
+/* horizontal centered row for platform buttons */
+div:has(> a > img[src*="logo-spotify"]),
+section:has(> a > img[src*="logo-spotify"]),
+.platform-links-Medium,
+.platform-links-large {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  max-width: 100% !important;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* individual platform buttons */
 a:has(img[src*="logo-spotify"]),
 a:has(img[src*="logo-apple-music"]),
 a:has(img[src*="logo-youtube"]) {
   display: block;
-  max-width: 220px; /* controls the overall button size — bump to 250px or 280px if you want them bigger */
+  flex: 1 1 200px; /* keeps all three buttons the exact same width */
+  max-width: 240px;
   width: 100%;
-  padding: 0; /* removes the extra space around the badge */
-  margin-bottom: 12px;
+  padding: 0;
+  margin: 0;
   border: 1px solid var(--line);
   background: var(--charcoal);
   overflow: hidden;
@@ -478,7 +495,7 @@ a:has(img[src*="logo-youtube"]):hover {
 img[src*="logo-spotify"],
 img[src*="logo-apple-music"],
 img[src*="logo-youtube"] {
-  width: 100% !important; /* makes the badge fill the box edge-to-edge */
+  width: 100% !important;
   height: auto !important;
   display: block;
 }
